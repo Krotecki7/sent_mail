@@ -10,16 +10,16 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         now = timezone.now()
         try:
-            newsletters = Newsletter.objects.filter(
-                start_sending__lte=now,
-                end_sending__gte=now,
-                status__in=[Newsletter.CREATED, Newsletter.ACTIVATED]
+            newsletters = Newslatter.objects.filter(
+                created_ad__lte=now,
+                end_send__gte=now,
+                status__in=[Newslatter.CREATED, Newslatter.LAUNCH]
             )
             for newsletter in newsletters:
                 send_message(newsletter.pk)
 
                 if newsletter.status == Newsletter.CREATED:
-                    newsletter.status = Newsletter.ACTIVATED
+                    newsletter.status = Newsletter.LAUNCH
                     newsletter.save()
             return 'Рассылки отправлены.'
         except Exception as ex:

@@ -3,6 +3,9 @@
     <h5 class="my-0 mr-md-auto font-weight-normal">Newsletters</h5>
     <nav class="ms-5">
         {% if user.is_authenticated %}
+            <a class="p-2 btn btn-outline-primary" href="{% url 'newslatters:newsletter_create' %}">Создать рассылку</a>
+            <a class="p-2 btn btn-outline-primary" href="{% url 'newslatters:message_create' %}">Создать сообщение</a>
+            <a class="p-2 btn btn-outline-primary" href="{% url 'newslatters:recipient_create' %}">Создать получателя</a>
             <form method="post" action="{% url 'users:logout' %}" style="display: inline;">
                 {% csrf_token %}
                 <button type="submit" class="p-2 btn btn-outline-primary">Выйти
